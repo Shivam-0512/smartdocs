@@ -1,0 +1,7 @@
+project-includes = ["server", "test-invoices"]
+project-excludes = ["vendor/**", "**/node_modules/**"]
+search-path = [".", "vendor/invoice2data-master/src"]
+python-interpreter-find-command = ["python", "-c", "import sys; print(sys.executable)"]
+
+[errors]
+untyped-import = false

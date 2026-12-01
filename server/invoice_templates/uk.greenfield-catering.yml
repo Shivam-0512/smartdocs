@@ -1,0 +1,33 @@
+# Template: Greenfield Catering Co. (Invoice 05 - incorrect totals)
+issuer: Greenfield Catering Co.
+keywords:
+  - GREENFIELD CATERING
+  - GFC-
+fields:
+  invoice_number: 'Invoice No:\s+(GFC-[\d-]+)'
+  date: 'Invoice Date:\s+(\d{1,2}\s+\w+\s+\d{4})'
+  due_date: 'Due Date:\s+(\d{1,2}\s+\w+\s+\d{4})'
+  payment_terms: 'Payment Terms:\s+(.+)'
+  po_number: 'PO Number:\s+(PO-[\w-]+)'
+  amount: 'TOTAL DUE\s+£([\d,]+\.\d{2})'
+  amount_untaxed: 'Subtotal\s+£([\d,]+\.\d{2})'
+  vat: 'VAT \(20%\)\s+£([\d,]+\.\d{2})'
+  partner_email: '(invoices@greenfieldcatering\.com)'
+  partner_phone: '(01603 555 0045)'
+  partner_address: '(45 Market Square, Norwich, NR1 3LG)'
+  lines:
+    parser: lines
+    start: 'Description\s+Qty\s+Unit Price\s+Total'
+    end: 'Subtotal'
+    line: '^(?P<description>.+?)\s+(?P<qty>\d+(?:\.\d+)?)\s+£(?P<price_unit>[\d,]+\.\d{2})\s+£(?P<line_total>[\d,]+\.\d{2})\s*$'
+    types:
+      qty: float
+      price_unit: float
+      line_total: float
+options:
+  currency: GBP
+  date_formats:
+    - '%d %B %Y'
+  languages:
+    - en
+  decimal_separator: '.'

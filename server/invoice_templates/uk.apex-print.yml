@@ -1,0 +1,31 @@
+# Template: Apex Print & Design (Invoice 04 - missing due date)
+issuer: Apex Print & Design
+keywords:
+  - APEX PRINT
+  - APD-
+fields:
+  invoice_number: 'Invoice No:\s+(APD-[\d-]+)'
+  date: 'Invoice Date:\s+(\d{1,2}\s+\w+\s+\d{4})'
+  payment_terms: 'Payment Terms:\s+(.+)'
+  amount: 'TOTAL DUE\s+£([\d,]+\.\d{2})'
+  amount_untaxed: 'Subtotal\s+£([\d,]+\.\d{2})'
+  vat: 'VAT \(20%\)\s+£([\d,]+\.\d{2})'
+  partner_email: '(hello@apexprintdesign\.co\.uk)'
+  partner_phone: '(0117 555 0271)'
+  partner_address: '(6 Studio Court, Bristol, BS1 4NP)'
+  lines:
+    parser: lines
+    start: 'Description\s+Qty\s+Unit Price\s+Total'
+    end: 'Subtotal'
+    line: '^(?P<description>.+?)\s+(?P<qty>\d+(?:\.\d+)?)\s+£(?P<price_unit>[\d,]+\.\d{2})\s+£(?P<line_total>[\d,]+\.\d{2})\s*$'
+    types:
+      qty: float
+      price_unit: float
+      line_total: float
+options:
+  currency: GBP
+  date_formats:
+    - '%d %B %Y'
+  languages:
+    - en
+  decimal_separator: '.'

@@ -1,0 +1,5 @@
+# Local invoice2data package (MIT license) from vendor/invoice2data-master
+-e ../vendor/invoice2data-master
+pypdfium2>=4.0
+pillow>=10.0
+reportlab>=4.0

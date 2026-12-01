@@ -1,0 +1,33 @@
+# Template: Meridian Cleaning Services (Invoice 02 - scanned style)
+issuer: Meridian Cleaning Services
+keywords:
+  - 'MER[IT]DIAN CLEANING SERVICES'
+  - MCL-
+fields:
+  invoice_number: 'Invoice Number:\s+(MCL-[\d]+)'
+  date: '(?m)^Date:\s+(\d{1,2}\s+\w+\s+\d{4})'
+  due_date: 'Due Date:\s+(\d{1,2}\s+\w+\s+\d{4})'
+  payment_terms: 'Payment Terms:\s+(.+)'
+  po_number: 'PO Reference:\s+(PO-[\w-]+)'
+  amount: 'TOTAL DUE\s+£([\d,]+\.\d{2})'
+  amount_untaxed: 'Subtotal\s+£([\d,]+\.\d{2})'
+  vat: 'VAT @ 20%\s+£([\d,]+\.\d{2})'
+  partner_email: '(accounts@meridianclean\.com)'
+  partner_phone: 'Tel:\s+([\d-]+)'
+  partner_address: '(22 Birch Lane, Manchester, M14 7PP)'
+  lines:
+    parser: lines
+    start: 'Description\s+Qty\s+Unit Price\s+Total'
+    end: 'Subtotal'
+    line: '^(?P<description>.+?)\s+(?P<qty>\d+(?:\.\d+)?)\s+£(?P<price_unit>[\d,]+\.\d{2})\s+£(?P<line_total>[\d,]+\.\d{2})\s*$'
+    types:
+      qty: float
+      price_unit: float
+      line_total: float
+options:
+  currency: GBP
+  date_formats:
+    - '%d %B %Y'
+  languages:
+    - en
+  decimal_separator: '.'

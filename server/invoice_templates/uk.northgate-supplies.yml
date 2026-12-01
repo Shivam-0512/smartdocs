@@ -1,0 +1,35 @@
+# Template: Northgate Supplies Ltd (Invoice 01 - clean digital invoice)
+issuer: Northgate Supplies Ltd
+keywords:
+  - NORTHGATE SUPPLIES LTD
+  - INV-2024
+fields:
+  invoice_number: 'Invoice No:\s+(INV-[\d-]+)'
+  date: 'Invoice Date:\s+(\d{1,2}\s+\w+\s+\d{4})'
+  due_date: 'Due Date:\s+(\d{1,2}\s+\w+\s+\d{4})'
+  payment_terms: 'Payment Terms:\s+(.+)'
+  po_number: 'PO Number:\s+(PO-[\w-]+)'
+  amount: 'AMOUNT DUE\s+£([\d,]+\.\d{2})'
+  amount_untaxed: 'Subtotal\s+£([\d,]+\.\d{2})'
+  vat: 'VAT \(20%\)\s+£([\d,]+\.\d{2})'
+  discount: 'Discount\s+£-([\d,]+\.\d{2})'
+  shipping: 'Shipping\s+£([\d,]+\.\d{2})'
+  partner_email: '(billing@northgatesupplies\.co\.uk)'
+  partner_phone: '(\+44 121 555 0192)'
+  partner_address: '(14 Commerce Street, Birmingham, B2 4QR)'
+  lines:
+    parser: lines
+    start: 'Description\s+Qty\s+Unit Price\s+Total'
+    end: 'Subtotal'
+    line: '^(?P<description>.+?)\s+(?P<qty>\d+(?:\.\d+)?)\s+£(?P<price_unit>[\d,]+\.\d{2})\s+£(?P<line_total>[\d,]+\.\d{2})\s*$'
+    types:
+      qty: float
+      price_unit: float
+      line_total: float
+options:
+  currency: GBP
+  date_formats:
+    - '%d %B %Y'
+  languages:
+    - en
+  decimal_separator: '.'
