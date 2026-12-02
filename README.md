@@ -225,6 +225,6 @@ This application uses [`invoice2data`](https://github.com/invoice-x/invoice2data
 
 ---
 
-## Demo: <link to a 3–5 minute video>
+## Demo:
 
 > https://drive.google.com/drive/folders/1udf8mw2o7fBGrUJSy0ckeU0W868uwq4K?usp=sharing
